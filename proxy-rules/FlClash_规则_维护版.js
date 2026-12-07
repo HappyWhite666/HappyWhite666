@@ -1,10 +1,11 @@
 // FlClash/Mihomo override script generated from Shadowrocket_规则_维护版.conf
-// Source updated 2026-11-02. Selected general-purpose routing rules retained.
+// Source rules last reviewed 2026-11-02; selected general-purpose routing rules retained.
+// Maintenance update 2026-12-08: all custom proxy rules now target one PROXY selector group.
 // The imported proxy subscription continues to supply all nodes/provider groups.
 // FlClash: Config -> active subscription -> More -> Override -> Script.
-// Use Rule mode. Select a working proxy in the MY_PROXY group.
+// Use Rule mode. Select a working proxy in the PROXY group. All personal routing rules target this same group.
 
-const MY_RULES = [
+const CUSTOM_RULES = [
   "PROCESS-NAME-WILDCARD,geph*.exe,DIRECT",
   // qBittorrent traffic direct when its connections reach the Mihomo core.
   "PROCESS-NAME,qbittorrent.exe,DIRECT",
@@ -31,169 +32,169 @@ const MY_RULES = [
   "DOMAIN-SUFFIX,live.com,DIRECT",
   "DOMAIN-SUFFIX,msftauth.net,DIRECT",
 
-  "PROCESS-NAME-WILDCARD,*codex*.exe,MY_PROXY",
-  "PROCESS-NAME,ChatGPT.exe,MY_PROXY",
-  "PROCESS-NAME,Signal.exe,MY_PROXY",
+  "PROCESS-NAME-WILDCARD,*codex*.exe,PROXY",
+  "PROCESS-NAME,ChatGPT.exe,PROXY",
+  "PROCESS-NAME,Signal.exe,PROXY",
 
   // ========================================
   // OpenAI / ChatGPT
   // ========================================
-  "DOMAIN-SUFFIX,chatgpt.com,MY_PROXY",
-  "DOMAIN-SUFFIX,openai.com,MY_PROXY",
-  "DOMAIN-SUFFIX,oaistatic.com,MY_PROXY",
-  "DOMAIN-SUFFIX,oaiusercontent.com,MY_PROXY",
+  "DOMAIN-SUFFIX,chatgpt.com,PROXY",
+  "DOMAIN-SUFFIX,openai.com,PROXY",
+  "DOMAIN-SUFFIX,oaistatic.com,PROXY",
+  "DOMAIN-SUFFIX,oaiusercontent.com,PROXY",
 
   // ========================================
   // Google
   // ========================================
-  "DOMAIN-SUFFIX,google.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googleapis.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googleusercontent.com,MY_PROXY",
-  "DOMAIN-SUFFIX,gstatic.com,MY_PROXY",
-  "DOMAIN-SUFFIX,ggpht.com,MY_PROXY",
-  "DOMAIN-SUFFIX,gvt1.com,MY_PROXY",
-  "DOMAIN-SUFFIX,gvt2.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googleadservices.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googlesyndication.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googletagmanager.com,MY_PROXY",
-  "DOMAIN-SUFFIX,google-analytics.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googleapis.cn,MY_PROXY",
+  "DOMAIN-SUFFIX,google.com,PROXY",
+  "DOMAIN-SUFFIX,googleapis.com,PROXY",
+  "DOMAIN-SUFFIX,googleusercontent.com,PROXY",
+  "DOMAIN-SUFFIX,gstatic.com,PROXY",
+  "DOMAIN-SUFFIX,ggpht.com,PROXY",
+  "DOMAIN-SUFFIX,gvt1.com,PROXY",
+  "DOMAIN-SUFFIX,gvt2.com,PROXY",
+  "DOMAIN-SUFFIX,googleadservices.com,PROXY",
+  "DOMAIN-SUFFIX,googlesyndication.com,PROXY",
+  "DOMAIN-SUFFIX,googletagmanager.com,PROXY",
+  "DOMAIN-SUFFIX,google-analytics.com,PROXY",
+  "DOMAIN-SUFFIX,googleapis.cn,PROXY",
 
   // Common Google country/region domains
-  "DOMAIN-KEYWORD,google,MY_PROXY",
+  "DOMAIN-KEYWORD,google,PROXY",
 
   // ========================================
   // YouTube
   // ========================================
-  "DOMAIN-SUFFIX,youtube.com,MY_PROXY",
-  "DOMAIN-SUFFIX,youtu.be,MY_PROXY",
-  "DOMAIN-SUFFIX,ytimg.com,MY_PROXY",
-  "DOMAIN-SUFFIX,googlevideo.com,MY_PROXY",
-  "DOMAIN-SUFFIX,youtube-nocookie.com,MY_PROXY",
-  "DOMAIN-SUFFIX,youtubei.googleapis.com,MY_PROXY",
+  "DOMAIN-SUFFIX,youtube.com,PROXY",
+  "DOMAIN-SUFFIX,youtu.be,PROXY",
+  "DOMAIN-SUFFIX,ytimg.com,PROXY",
+  "DOMAIN-SUFFIX,googlevideo.com,PROXY",
+  "DOMAIN-SUFFIX,youtube-nocookie.com,PROXY",
+  "DOMAIN-SUFFIX,youtubei.googleapis.com,PROXY",
 
   // ========================================
   // Telegram
   // ========================================
-  "DOMAIN-SUFFIX,t.me,MY_PROXY",
-  "DOMAIN-SUFFIX,telegram.org,MY_PROXY",
-  "DOMAIN-SUFFIX,telegram.me,MY_PROXY",
-  "DOMAIN-SUFFIX,telegra.ph,MY_PROXY",
-  "DOMAIN-SUFFIX,tdesktop.com,MY_PROXY",
-  "DOMAIN-SUFFIX,telesco.pe,MY_PROXY",
+  "DOMAIN-SUFFIX,t.me,PROXY",
+  "DOMAIN-SUFFIX,telegram.org,PROXY",
+  "DOMAIN-SUFFIX,telegram.me,PROXY",
+  "DOMAIN-SUFFIX,telegra.ph,PROXY",
+  "DOMAIN-SUFFIX,tdesktop.com,PROXY",
+  "DOMAIN-SUFFIX,telesco.pe,PROXY",
 
   // Telegram IPv4
-  "IP-CIDR,91.108.4.0/22,MY_PROXY,no-resolve",
-  "IP-CIDR,91.108.8.0/22,MY_PROXY,no-resolve",
-  "IP-CIDR,91.108.12.0/22,MY_PROXY,no-resolve",
-  "IP-CIDR,91.108.16.0/22,MY_PROXY,no-resolve",
-  "IP-CIDR,91.108.20.0/22,MY_PROXY,no-resolve",
-  "IP-CIDR,91.108.56.0/22,MY_PROXY,no-resolve",
-  "IP-CIDR,91.105.192.0/23,MY_PROXY,no-resolve",
-  "IP-CIDR,149.154.160.0/20,MY_PROXY,no-resolve",
-  "IP-CIDR,185.76.151.0/24,MY_PROXY,no-resolve",
+  "IP-CIDR,91.108.4.0/22,PROXY,no-resolve",
+  "IP-CIDR,91.108.8.0/22,PROXY,no-resolve",
+  "IP-CIDR,91.108.12.0/22,PROXY,no-resolve",
+  "IP-CIDR,91.108.16.0/22,PROXY,no-resolve",
+  "IP-CIDR,91.108.20.0/22,PROXY,no-resolve",
+  "IP-CIDR,91.108.56.0/22,PROXY,no-resolve",
+  "IP-CIDR,91.105.192.0/23,PROXY,no-resolve",
+  "IP-CIDR,149.154.160.0/20,PROXY,no-resolve",
+  "IP-CIDR,185.76.151.0/24,PROXY,no-resolve",
 
   // ========================================
   // Signal
   // Official Signal domains; *.signal.org is covered by DOMAIN-SUFFIX.
   // ========================================
-  "DOMAIN-SUFFIX,signal.org,MY_PROXY",
-  "DOMAIN-SUFFIX,signal.art,MY_PROXY",
-  "DOMAIN-SUFFIX,signal.group,MY_PROXY",
-  "DOMAIN-SUFFIX,signal.link,MY_PROXY",
-  "DOMAIN-SUFFIX,signal.me,MY_PROXY",
-  "DOMAIN-SUFFIX,signal.tube,MY_PROXY",
+  "DOMAIN-SUFFIX,signal.org,PROXY",
+  "DOMAIN-SUFFIX,signal.art,PROXY",
+  "DOMAIN-SUFFIX,signal.group,PROXY",
+  "DOMAIN-SUFFIX,signal.link,PROXY",
+  "DOMAIN-SUFFIX,signal.me,PROXY",
+  "DOMAIN-SUFFIX,signal.tube,PROXY",
 
   // ========================================
   // Ente Photos
   // Main Ente domains; DOMAIN-SUFFIX covers API, Photos, accounts, albums, and current subdomains.
   // Keep legacy .io endpoints for app/API compatibility.
   // ========================================
-  "DOMAIN-SUFFIX,ente.com,MY_PROXY",
-  "DOMAIN-SUFFIX,ente.io,MY_PROXY",
-  "DOMAIN-SUFFIX,ente.space,MY_PROXY",
+  "DOMAIN-SUFFIX,ente.com,PROXY",
+  "DOMAIN-SUFFIX,ente.io,PROXY",
+  "DOMAIN-SUFFIX,ente.space,PROXY",
 
   // ========================================
   // Common foreign services that generally require proxy
   // ========================================
 
   // GitHub
-  "DOMAIN-SUFFIX,github.com,MY_PROXY",
-  "DOMAIN-SUFFIX,githubusercontent.com,MY_PROXY",
-  "DOMAIN-SUFFIX,githubassets.com,MY_PROXY",
-  "DOMAIN-SUFFIX,github.io,MY_PROXY",
-  "DOMAIN-SUFFIX,github.dev,MY_PROXY",
+  "DOMAIN-SUFFIX,github.com,PROXY",
+  "DOMAIN-SUFFIX,githubusercontent.com,PROXY",
+  "DOMAIN-SUFFIX,githubassets.com,PROXY",
+  "DOMAIN-SUFFIX,github.io,PROXY",
+  "DOMAIN-SUFFIX,github.dev,PROXY",
 
   // Reddit
-  "DOMAIN-SUFFIX,reddit.com,MY_PROXY",
-  "DOMAIN-SUFFIX,redd.it,MY_PROXY",
-  "DOMAIN-SUFFIX,redditmedia.com,MY_PROXY",
-  "DOMAIN-SUFFIX,redditstatic.com,MY_PROXY",
+  "DOMAIN-SUFFIX,reddit.com,PROXY",
+  "DOMAIN-SUFFIX,redd.it,PROXY",
+  "DOMAIN-SUFFIX,redditmedia.com,PROXY",
+  "DOMAIN-SUFFIX,redditstatic.com,PROXY",
 
   // ========================================
   // X / Twitter
   // ========================================
-  "DOMAIN-SUFFIX,x.com,MY_PROXY",
-  "DOMAIN-SUFFIX,twitter.com,MY_PROXY",
-  "DOMAIN-SUFFIX,t.co,MY_PROXY",
-  "DOMAIN-SUFFIX,twimg.com,MY_PROXY",
+  "DOMAIN-SUFFIX,x.com,PROXY",
+  "DOMAIN-SUFFIX,twitter.com,PROXY",
+  "DOMAIN-SUFFIX,t.co,PROXY",
+  "DOMAIN-SUFFIX,twimg.com,PROXY",
 
   // ========================================
   // Instagram / Threads / Meta
   // ========================================
 
   // Instagram
-  "DOMAIN-SUFFIX,instagram.com,MY_PROXY",
-  "DOMAIN-SUFFIX,cdninstagram.com,MY_PROXY",
-  "DOMAIN-SUFFIX,instagr.am,MY_PROXY",
-  "DOMAIN-SUFFIX,ig.me,MY_PROXY",
-  "DOMAIN-SUFFIX,igsonar.com,MY_PROXY",
+  "DOMAIN-SUFFIX,instagram.com,PROXY",
+  "DOMAIN-SUFFIX,cdninstagram.com,PROXY",
+  "DOMAIN-SUFFIX,instagr.am,PROXY",
+  "DOMAIN-SUFFIX,ig.me,PROXY",
+  "DOMAIN-SUFFIX,igsonar.com,PROXY",
 
   // Threads
   // Current web domain + legacy domain kept for compatibility
-  "DOMAIN-SUFFIX,threads.com,MY_PROXY",
-  "DOMAIN-SUFFIX,threads.net,MY_PROXY",
+  "DOMAIN-SUFFIX,threads.com,PROXY",
+  "DOMAIN-SUFFIX,threads.net,PROXY",
 
   // Shared Meta infrastructure
-  "DOMAIN-SUFFIX,facebook.com,MY_PROXY",
-  "DOMAIN-SUFFIX,facebook.net,MY_PROXY",
-  "DOMAIN-SUFFIX,fbcdn.net,MY_PROXY",
-  "DOMAIN-SUFFIX,fb.com,MY_PROXY",
-  "DOMAIN-SUFFIX,fbsbx.com,MY_PROXY",
-  "DOMAIN-SUFFIX,tfbnw.net,MY_PROXY",
+  "DOMAIN-SUFFIX,facebook.com,PROXY",
+  "DOMAIN-SUFFIX,facebook.net,PROXY",
+  "DOMAIN-SUFFIX,fbcdn.net,PROXY",
+  "DOMAIN-SUFFIX,fb.com,PROXY",
+  "DOMAIN-SUFFIX,fbsbx.com,PROXY",
+  "DOMAIN-SUFFIX,tfbnw.net,PROXY",
 
   // Discord
-  "DOMAIN-SUFFIX,discord.com,MY_PROXY",
-  "DOMAIN-SUFFIX,discord.gg,MY_PROXY",
-  "DOMAIN-SUFFIX,discordapp.com,MY_PROXY",
-  "DOMAIN-SUFFIX,discordapp.net,MY_PROXY",
-  "DOMAIN-SUFFIX,discordcdn.com,MY_PROXY",
-  "DOMAIN-SUFFIX,discord.media,MY_PROXY",
+  "DOMAIN-SUFFIX,discord.com,PROXY",
+  "DOMAIN-SUFFIX,discord.gg,PROXY",
+  "DOMAIN-SUFFIX,discordapp.com,PROXY",
+  "DOMAIN-SUFFIX,discordapp.net,PROXY",
+  "DOMAIN-SUFFIX,discordcdn.com,PROXY",
+  "DOMAIN-SUFFIX,discord.media,PROXY",
 
   // Wikipedia / Wikimedia
-  "DOMAIN-SUFFIX,wikipedia.org,MY_PROXY",
-  "DOMAIN-SUFFIX,wikimedia.org,MY_PROXY",
-  "DOMAIN-SUFFIX,wikimediafoundation.org,MY_PROXY",
+  "DOMAIN-SUFFIX,wikipedia.org,PROXY",
+  "DOMAIN-SUFFIX,wikimedia.org,PROXY",
+  "DOMAIN-SUFFIX,wikimediafoundation.org,PROXY",
 
   // Twitch
-  "DOMAIN-SUFFIX,twitch.tv,MY_PROXY",
-  "DOMAIN-SUFFIX,twitchcdn.net,MY_PROXY",
-  "DOMAIN-SUFFIX,ttvnw.net,MY_PROXY",
-  "DOMAIN-SUFFIX,jtvnw.net,MY_PROXY",
+  "DOMAIN-SUFFIX,twitch.tv,PROXY",
+  "DOMAIN-SUFFIX,twitchcdn.net,PROXY",
+  "DOMAIN-SUFFIX,ttvnw.net,PROXY",
+  "DOMAIN-SUFFIX,jtvnw.net,PROXY",
 
   // Medium
-  "DOMAIN-SUFFIX,medium.com,MY_PROXY",
-  "DOMAIN-SUFFIX,mediumcdn.com,MY_PROXY",
+  "DOMAIN-SUFFIX,medium.com,PROXY",
+  "DOMAIN-SUFFIX,mediumcdn.com,PROXY",
 
   // Dropbox
-  "DOMAIN-SUFFIX,dropbox.com,MY_PROXY",
-  "DOMAIN-SUFFIX,dropboxapi.com,MY_PROXY",
-  "DOMAIN-SUFFIX,dropboxusercontent.com,MY_PROXY",
-  "DOMAIN-SUFFIX,dropboxstatic.com,MY_PROXY",
+  "DOMAIN-SUFFIX,dropbox.com,PROXY",
+  "DOMAIN-SUFFIX,dropboxapi.com,PROXY",
+  "DOMAIN-SUFFIX,dropboxusercontent.com,PROXY",
+  "DOMAIN-SUFFIX,dropboxstatic.com,PROXY",
 
   // Vimeo
-  "DOMAIN-SUFFIX,vimeo.com,MY_PROXY",
-  "DOMAIN-SUFFIX,vimeocdn.com,MY_PROXY",
+  "DOMAIN-SUFFIX,vimeo.com,PROXY",
+  "DOMAIN-SUFFIX,vimeocdn.com,PROXY",
 
   // ========================================
   // Steam
@@ -208,40 +209,40 @@ const MY_RULES = [
   "DOMAIN,steamcdn-a.akamaihd.net,DIRECT",
 
   // Store / Community / account / chat: PROXY
-  "DOMAIN-SUFFIX,steampowered.com,MY_PROXY",
-  "DOMAIN-SUFFIX,steamcommunity.com,MY_PROXY",
-  "DOMAIN-SUFFIX,steamstatic.com,MY_PROXY",
-  "DOMAIN-SUFFIX,steamusercontent.com,MY_PROXY",
-  "DOMAIN-SUFFIX,steam-chat.com,MY_PROXY",
-  "DOMAIN-SUFFIX,steamgames.com,MY_PROXY",
-  "DOMAIN-SUFFIX,steamstat.us,MY_PROXY",
-  "DOMAIN-SUFFIX,valvesoftware.com,MY_PROXY",
+  "DOMAIN-SUFFIX,steampowered.com,PROXY",
+  "DOMAIN-SUFFIX,steamcommunity.com,PROXY",
+  "DOMAIN-SUFFIX,steamstatic.com,PROXY",
+  "DOMAIN-SUFFIX,steamusercontent.com,PROXY",
+  "DOMAIN-SUFFIX,steam-chat.com,PROXY",
+  "DOMAIN-SUFFIX,steamgames.com,PROXY",
+  "DOMAIN-SUFFIX,steamstat.us,PROXY",
+  "DOMAIN-SUFFIX,valvesoftware.com,PROXY",
 
   // ========================================
   // 1337x torrent index: published official domains
   // Website traffic only; torrent peer traffic remains separate.
   // ========================================
-  "DOMAIN-SUFFIX,1337x.to,MY_PROXY",
-  "DOMAIN-SUFFIX,1337x.st,MY_PROXY",
-  "DOMAIN-SUFFIX,x1337x.ws,MY_PROXY",
-  "DOMAIN-SUFFIX,x1337x.eu,MY_PROXY",
-  "DOMAIN-SUFFIX,x1337x.se,MY_PROXY",
-  "DOMAIN-SUFFIX,x1337x.cc,MY_PROXY",
+  "DOMAIN-SUFFIX,1337x.to,PROXY",
+  "DOMAIN-SUFFIX,1337x.st,PROXY",
+  "DOMAIN-SUFFIX,x1337x.ws,PROXY",
+  "DOMAIN-SUFFIX,x1337x.eu,PROXY",
+  "DOMAIN-SUFFIX,x1337x.se,PROXY",
+  "DOMAIN-SUFFIX,x1337x.cc,PROXY",
 
   // Flyint account/landing website; includes to.flyintpro.com
-  "DOMAIN-SUFFIX,flyintpro.com,MY_PROXY",
+  "DOMAIN-SUFFIX,flyintpro.com,PROXY",
 
   // ========================================
   // RuTracker website & mirror; BitTorrent peer traffic is separate
   // ========================================
-  "DOMAIN-SUFFIX,rutracker.org,MY_PROXY",
-  "DOMAIN-SUFFIX,rutracker.net,MY_PROXY",
+  "DOMAIN-SUFFIX,rutracker.org,PROXY",
+  "DOMAIN-SUFFIX,rutracker.net,PROXY",
 
   // ========================================
   // FitGirl and DODI Repacks website routing
   // ========================================
-  "DOMAIN-SUFFIX,fitgirl-repacks.site,MY_PROXY",
-  "DOMAIN-SUFFIX,dodi-repacks.site,MY_PROXY",
+  "DOMAIN-SUFFIX,fitgirl-repacks.site,PROXY",
+  "DOMAIN-SUFFIX,dodi-repacks.site,PROXY",
 
   // ========================================
   // Epic Games: known large download hosts go DIRECT before website rules
@@ -256,92 +257,190 @@ const MY_RULES = [
   // ========================================
   // AI assistants
   // ========================================
-  "DOMAIN-SUFFIX,claude.ai,MY_PROXY",
-  "DOMAIN-SUFFIX,claude.com,MY_PROXY",
-  "DOMAIN-SUFFIX,anthropic.com,MY_PROXY",
-  "DOMAIN-SUFFIX,perplexity.ai,MY_PROXY",
-  "DOMAIN-SUFFIX,poe.com,MY_PROXY",
+  "DOMAIN-SUFFIX,claude.ai,PROXY",
+  "DOMAIN-SUFFIX,claude.com,PROXY",
+  "DOMAIN-SUFFIX,anthropic.com,PROXY",
+  "DOMAIN-SUFFIX,perplexity.ai,PROXY",
+  "DOMAIN-SUFFIX,poe.com,PROXY",
 
   // ========================================
   // AI development
   // ========================================
-  "DOMAIN-SUFFIX,huggingface.co,MY_PROXY",
-  "DOMAIN-SUFFIX,cursor.com,MY_PROXY",
-  "DOMAIN-SUFFIX,githubcopilot.com,MY_PROXY",
+  "DOMAIN-SUFFIX,huggingface.co,PROXY",
+  "DOMAIN-SUFFIX,cursor.com,PROXY",
+  "DOMAIN-SUFFIX,githubcopilot.com,PROXY",
 
   // ========================================
   // Research and LaTeX
   // ========================================
-  "DOMAIN-SUFFIX,arxiv.org,MY_PROXY",
-  "DOMAIN-SUFFIX,openreview.net,MY_PROXY",
-  "DOMAIN-SUFFIX,semanticscholar.org,MY_PROXY",
-  "DOMAIN-SUFFIX,overleaf.com,MY_PROXY",
+  "DOMAIN-SUFFIX,arxiv.org,PROXY",
+  "DOMAIN-SUFFIX,openreview.net,PROXY",
+  "DOMAIN-SUFFIX,semanticscholar.org,PROXY",
+  "DOMAIN-SUFFIX,overleaf.com,PROXY",
 
   // ========================================
   // Game stores and accounts
   // ========================================
-  "DOMAIN-SUFFIX,epicgames.com,MY_PROXY",
-  "DOMAIN-SUFFIX,rockstargames.com,MY_PROXY",
-  "DOMAIN-SUFFIX,gog.com,MY_PROXY",
-  "DOMAIN-SUFFIX,ea.com,MY_PROXY",
-  "DOMAIN-SUFFIX,ubisoft.com,MY_PROXY",
+  "DOMAIN-SUFFIX,epicgames.com,PROXY",
+  "DOMAIN-SUFFIX,rockstargames.com,PROXY",
+  "DOMAIN-SUFFIX,gog.com,PROXY",
+  "DOMAIN-SUFFIX,ea.com,PROXY",
+  "DOMAIN-SUFFIX,ubisoft.com,PROXY",
 
   // ========================================
   // Music, video, reviews and archives
   // ========================================
-  "DOMAIN-SUFFIX,spotify.com,MY_PROXY",
-  "DOMAIN-SUFFIX,netflix.com,MY_PROXY",
-  "DOMAIN-SUFFIX,letterboxd.com,MY_PROXY",
-  "DOMAIN-SUFFIX,archive.org,MY_PROXY",
+  "DOMAIN-SUFFIX,spotify.com,PROXY",
+  "DOMAIN-SUFFIX,netflix.com,PROXY",
+  "DOMAIN-SUFFIX,letterboxd.com,PROXY",
+  "DOMAIN-SUFFIX,archive.org,PROXY",
 
   // ========================================
   // Z-Library related domains / mirrors
   // Domains change frequently; keep this section easy to update.
   // ========================================
-  "DOMAIN-SUFFIX,z-lib.sk,MY_PROXY",
-  "DOMAIN-SUFFIX,z-lib.fm,MY_PROXY",
-  "DOMAIN-SUFFIX,z-lib.gd,MY_PROXY",
-  "DOMAIN-SUFFIX,z-lib.gl,MY_PROXY",
-  "DOMAIN-SUFFIX,z-lib.fo,MY_PROXY",
-  "DOMAIN-SUFFIX,zlib.li,MY_PROXY",
-  "DOMAIN-SUFFIX,z-library.sk,MY_PROXY",
-  "DOMAIN-SUFFIX,1lib.sk,MY_PROXY",
-  "DOMAIN-SUFFIX,1-lib.sk,MY_PROXY",
-  "DOMAIN-SUFFIX,z-library.la,MY_PROXY",
-  "DOMAIN-SUFFIX,z-library.ec,MY_PROXY",
-  "DOMAIN-SUFFIX,library-access.sk,MY_PROXY",
-  "DOMAIN-SUFFIX,101wes.online,MY_PROXY",
-  "DOMAIN-SUFFIX,101su.ru,MY_PROXY",
-  "DOMAIN-SUFFIX,intcn.online,MY_PROXY",
-  "DOMAIN-SUFFIX,z-lib.rest,MY_PROXY",
-  "DOMAIN-SUFFIX,intl.su,MY_PROXY",
-  "DOMAIN-SUFFIX,fuckfbi.ru,MY_PROXY",
+  "DOMAIN-SUFFIX,z-lib.sk,PROXY",
+  "DOMAIN-SUFFIX,z-lib.fm,PROXY",
+  "DOMAIN-SUFFIX,z-lib.gd,PROXY",
+  "DOMAIN-SUFFIX,z-lib.gl,PROXY",
+  "DOMAIN-SUFFIX,z-lib.fo,PROXY",
+  "DOMAIN-SUFFIX,zlib.li,PROXY",
+  "DOMAIN-SUFFIX,z-library.sk,PROXY",
+  "DOMAIN-SUFFIX,1lib.sk,PROXY",
+  "DOMAIN-SUFFIX,1-lib.sk,PROXY",
+  "DOMAIN-SUFFIX,z-library.la,PROXY",
+  "DOMAIN-SUFFIX,z-library.ec,PROXY",
+  "DOMAIN-SUFFIX,library-access.sk,PROXY",
+  "DOMAIN-SUFFIX,101wes.online,PROXY",
+  "DOMAIN-SUFFIX,101su.ru,PROXY",
+  "DOMAIN-SUFFIX,intcn.online,PROXY",
+  "DOMAIN-SUFFIX,z-lib.rest,PROXY",
+  "DOMAIN-SUFFIX,intl.su,PROXY",
+  "DOMAIN-SUFFIX,fuckfbi.ru,PROXY",
 
   // ========================================
   // Mainland China bypass and proxy fallback
   // ========================================
   "GEOSITE,cn,DIRECT",
   "GEOIP,CN,DIRECT",
-  "MATCH,MY_PROXY",
+  "MATCH,PROXY",
 ];
 
 function main(config) {
-  const groups = Array.isArray(config["proxy-groups"]) ? config["proxy-groups"] : [];
+  const originalGroups = Array.isArray(config["proxy-groups"])
+    ? config["proxy-groups"]
+    : [];
   const proxies = Array.isArray(config.proxies) ? config.proxies : [];
   const providers = Object.keys(config["proxy-providers"] || {});
-  const groupNames = groups.map(g => g && g.name).filter(n => typeof n === "string" && n !== "MY_PROXY");
-  const proxyNames = proxies.map(p => p && p.name).filter(n => typeof n === "string" && n !== "MY_PROXY");
-  const candidates = [...new Set([...groupNames, ...proxyNames])];
-  if (candidates.length === 0 && providers.length === 0) {
-    throw new Error("No proxy nodes/groups/providers found in this subscription");
+  const targetName = "PROXY";
+  const obsoleteGroupName = "MY_PROXY";
+
+  // Remove the old wrapper group if this script is applied to an already
+  // overridden configuration. The base subscription and its other groups stay intact.
+  const groups = originalGroups.filter(
+    group => group && group.name !== obsoleteGroupName
+  );
+
+  const targetGroups = groups.filter(group => group && group.name === targetName);
+  const groupByName = new Map(
+    groups
+      .filter(group => group && typeof group.name === "string")
+      .map(group => [group.name, group])
+  );
+
+  // A group must not be added to PROXY if it already (directly or indirectly)
+  // points back to PROXY; doing so would create a circular proxy-group reference.
+  function referencesTarget(groupName, visited = new Set()) {
+    if (groupName === targetName) return true;
+    if (visited.has(groupName)) return false;
+
+    const group = groupByName.get(groupName);
+    if (!group || !Array.isArray(group.proxies)) return false;
+
+    const nextVisited = new Set(visited);
+    nextVisited.add(groupName);
+
+    return group.proxies.some(
+      name => typeof name === "string" &&
+        groupByName.has(name) &&
+        referencesTarget(name, nextVisited)
+    );
   }
-  const myGroup = { name: "MY_PROXY", type: "select", proxies: candidates };
-  if (providers.length > 0) myGroup.use = providers;
-  // Keep the subscription node definitions and existing groups intact.
-  config["proxy-groups"] = [...groups.filter(g => g.name !== "MY_PROXY"), myGroup];
-  // Replace subscriber routing with the personal rules.
-  // The script is re-applied every time the subscription is refreshed.
+
+  const safeGroupNames = groups
+    .filter(group =>
+      group &&
+      typeof group.name === "string" &&
+      group.name !== targetName &&
+      !referencesTarget(group.name)
+    )
+    .map(group => group.name);
+
+  const proxyNames = proxies
+    .filter(proxy => proxy && typeof proxy.name === "string")
+    .map(proxy => proxy.name);
+
+  // Preserve valid entries already present in any PROXY group, while removing
+  // self-references, the obsolete wrapper, and groups that would create a cycle.
+  const existingProxyNames = targetGroups.flatMap(group =>
+    Array.isArray(group.proxies) ? group.proxies : []
+  ).filter(name =>
+    typeof name === "string" &&
+    name !== targetName &&
+    name !== obsoleteGroupName &&
+    !(groupByName.has(name) && referencesTarget(name))
+  );
+
+  const candidates = [...new Set([
+    ...existingProxyNames,
+    ...safeGroupNames,
+    ...proxyNames
+  ])];
+
+  const existingProviderNames = targetGroups.flatMap(group =>
+    Array.isArray(group.use) ? group.use : []
+  );
+  const providerNames = [...new Set([...existingProviderNames, ...providers])];
+
+  if (candidates.length === 0 && providerNames.length === 0) {
+    throw new Error("No proxy nodes, groups, or providers found for the PROXY group");
+  }
+
+  // Reuse the existing PROXY group when present; otherwise create it.
+  // This keeps every personal rule and the user's manual node selection on
+  // the same group name, avoiding a second wrapper proxy group.
+  const proxyGroup = targetGroups[0]
+    ? { ...targetGroups[0], name: targetName, type: "select" }
+    : { name: targetName, type: "select" };
+
+  proxyGroup.proxies = candidates;
+  if (providerNames.length > 0) {
+    proxyGroup.use = providerNames;
+  } else {
+    delete proxyGroup.use;
+  }
+
+  // Keep all other subscription groups intact, replace duplicate PROXY entries
+  // with one canonical group, and remove any stale MY_PROXY group.
+  let inserted = false;
+  config["proxy-groups"] = groups.reduce((result, group) => {
+    if (group && group.name === targetName) {
+      if (!inserted) {
+        result.push(proxyGroup);
+        inserted = true;
+      }
+      return result;
+    }
+    result.push(group);
+    return result;
+  }, []);
+
+  if (!inserted) config["proxy-groups"].push(proxyGroup);
+
+  // Keep the original script behavior: apply the personal routing rules
+  // instead of the subscription's original rules.
   config["find-process-mode"] = "always";
-  config.rules = [...MY_RULES];
+  config.rules = [...CUSTOM_RULES];
+
   return config;
 }

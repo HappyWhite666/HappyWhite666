@@ -10,9 +10,9 @@ Routing rules for Shadowrocket, FoxyProxy, and FlClash/Mihomo. This directory on
 
 Shadowrocket uses Geph-style split routing. Local traffic, recognized mainland China destinations, and listed Steam and Epic download CDNs go direct. Explicit service rules take priority over the mainland China domain set and GeoIP check. Unmatched destinations use the selected proxy. BitTorrent connections handled by Shadowrocket follow these destination rules.
 
-The maintained FlClash script routes qBittorrent, the listed Steam and Epic download CDNs, and the configured Microsoft domains directly. Explicit rules take priority over the mainland China checks. Unmatched destinations use MY_PROXY.
+The maintained FlClash script routes qBittorrent, the listed Steam and Epic download CDNs, and the configured Microsoft domains directly. Explicit rules take priority over the mainland China checks. Unmatched destinations use PROXY.
 
-For FlClash, keep your proxy-node subscription, import the maintained JS as a script override, select a working MY_PROXY node, and enable Rule mode. Refresh the script manually to pick up changes from GitHub.
+For FlClash, keep your proxy-node subscription, import the maintained JS as a script override, select a working node in the PROXY group, and enable Rule mode. Refresh the script manually to pick up changes from GitHub. The script consolidates available subscription nodes, safe existing proxy groups, and proxy providers into one PROXY selector, avoiding a separate MY_PROXY wrapper group.
 
 For Shadowrocket, import or refresh the remote `.conf`, select a proxy node, and set Global Routing to **Config**.
 

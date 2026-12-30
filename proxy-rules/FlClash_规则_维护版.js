@@ -6,6 +6,7 @@
 // Use Rule mode. Select a working proxy in the PROXY group. All personal routing rules target this same group.
 
 const CUSTOM_RULES = [
+  "DOMAIN-SUFFIX,nexushd.org,DIRECT",
   "PROCESS-NAME-WILDCARD,geph*.exe,DIRECT",
   // qBittorrent traffic direct when its connections reach the Mihomo core.
   "PROCESS-NAME,qbittorrent.exe,DIRECT",
